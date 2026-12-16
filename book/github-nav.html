@@ -1,0 +1,465 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>GitHub 仓库导航 · 12 个精选项目</title>
+<style>
+  :root{
+    --bg:#0e1116; --card:#161b22; --card2:#1c2330; --border:#2a3341;
+    --text:#e6edf3; --muted:#8b98a9; --accent:#58a6ff;
+    --c-video:#f778ba; --c-tool:#3fb950; --c-agent:#a371f7; --c-web:#79c0ff; --c-other:#d29922;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--text);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;line-height:1.6}
+  header{padding:48px 24px 28px;max-width:1280px;margin:0 auto}
+  header h1{margin:0 0 8px;font-size:28px;letter-spacing:.5px}
+  header p{margin:0;color:var(--muted);font-size:15px}
+  .stats{display:flex;gap:18px;flex-wrap:wrap;margin-top:18px;font-size:13px;color:var(--muted)}
+  .stats b{color:var(--text);font-weight:600}
+  .filters{position:sticky;top:0;z-index:10;background:rgba(14,17,22,.92);backdrop-filter:blur(8px);border-bottom:1px solid var(--border);padding:12px 24px}
+  .filters-inner{max-width:1280px;margin:0 auto;display:flex;gap:8px;flex-wrap:wrap}
+  .filters button{background:var(--card);border:1px solid var(--border);color:var(--muted);padding:7px 14px;border-radius:999px;cursor:pointer;font-size:13px;transition:.15s}
+  .filters button:hover{color:var(--text);border-color:#3a4656}
+  .filters button.active{background:var(--accent);color:#0b0f14;border-color:var(--accent);font-weight:600}
+  .filters input{margin-left:auto;background:var(--card);border:1px solid var(--border);color:var(--text);padding:7px 12px;border-radius:8px;font-size:13px;width:220px}
+  .filters input:focus{outline:none;border-color:var(--accent)}
+  main{max-width:1280px;margin:0 auto;padding:28px 24px 64px}
+  .group{margin-bottom:40px}
+  .group-head{display:flex;align-items:baseline;gap:12px;margin:0 0 14px;padding-bottom:8px;border-bottom:1px solid var(--border)}
+  .group-head h2{margin:0;font-size:18px}
+  .group-head span{color:var(--muted);font-size:13px}
+  .group-head .dot{width:10px;height:10px;border-radius:50%;display:inline-block;margin-right:2px}
+  .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(390px,1fr));gap:16px}
+  .card{background:var(--card);border:1px solid var(--border);border-radius:14px;padding:20px 20px 16px;display:flex;flex-direction:column;transition:.18s;position:relative;overflow:hidden}
+  .card::before{content:"";position:absolute;left:0;top:0;bottom:0;width:3px;background:var(--cat)}
+  .card:hover{border-color:#3a4656;transform:translateY(-2px);box-shadow:0 8px 24px rgba(0,0,0,.35)}
+  .card-top{display:flex;justify-content:space-between;gap:12px;align-items:flex-start}
+  .card h3{margin:0;font-size:17px;line-height:1.3}
+  .card h3 a{color:var(--text);text-decoration:none}
+  .card h3 a:hover{color:var(--accent)}
+  .owner{font-size:12px;color:var(--muted);margin-top:2px}
+  .badge{display:inline-block;font-size:11px;padding:2px 8px;border-radius:999px;background:color-mix(in srgb,var(--cat) 18%,transparent);color:var(--cat);border:1px solid color-mix(in srgb,var(--cat) 40%,transparent);white-space:nowrap;margin-top:6px}
+  .stars{font-size:13px;color:var(--muted);white-space:nowrap}
+  .stars b{color:#e3b341}
+  .tagline{margin:12px 0 8px;font-size:15px;font-weight:600}
+  .desc{margin:0 0 12px;font-size:14px;color:#b9c4d0}
+  .use{background:var(--card2);border-radius:10px;padding:10px 12px;font-size:13px;color:var(--text);margin-bottom:12px}
+  .use b{color:var(--cat);font-weight:600;display:block;margin-bottom:4px;font-size:12px;letter-spacing:.5px}
+  .use ul{margin:0;padding-left:18px}
+  .use li{margin:2px 0}
+  pre{background:#0b0f14;border:1px solid var(--border);border-radius:8px;padding:9px 11px;font-size:12px;overflow-x:auto;margin:0 0 12px;color:#a5d6ff;font-family:ui-monospace,Consolas,"SF Mono",monospace}
+  pre .c{color:#6b7a8c}
+  .foot{margin-top:auto;display:flex;gap:6px;flex-wrap:wrap;align-items:center}
+  .tag{font-size:11px;padding:2px 7px;border-radius:5px;background:#212a36;color:var(--muted)}
+  .lic{font-size:11px;color:var(--muted);margin-left:auto}
+  .warn{background:rgba(210,153,34,.12);border:1px solid rgba(210,153,34,.35);color:#e3b341;font-size:12px;padding:8px 10px;border-radius:8px;margin-bottom:12px}
+  .hide{display:none!important}
+  footer{max-width:1280px;margin:0 auto;padding:0 24px 40px;color:var(--muted);font-size:12px}
+  @media(max-width:640px){.grid{grid-template-columns:1fr}.filters input{width:100%;margin:6px 0 0}}
+</style>
+</head>
+<body>
+
+<header>
+  <h1>GitHub 精选导航</h1>
+  <p>按"能帮你干什么"分成 5 类。每张卡片：是什么 → 能拿来干嘛 → 怎么装。</p>
+  <div class="stats">
+    <span>共 <b>16</b> 个项目</span>
+    <span>合计 <b>≈ 34 万</b> Star</span>
+    <span>更新于 2026-12-16</span>
+  </div>
+</header>
+
+<div class="filters">
+  <div class="filters-inner">
+    <button class="active" data-f="all">全部 (16)</button>
+    <button data-f="video">🎬 视频创作 (5)</button>
+    <button data-f="agent">🤖 Agent 技能 (3)</button>
+    <button data-f="tool">🛠️ 工具软件 (5)</button>
+    <button data-f="web">🌐 Web/3D (1)</button>
+    <button data-f="other">📦 其他 (2)</button>
+    <input id="q" type="search" placeholder="搜索名称、用途、标签…">
+  </div>
+</div>
+
+<main>
+
+<!-- ===================== 视频创作 ===================== -->
+<section class="group" data-g="video">
+  <div class="group-head"><h2><span class="dot" style="background:var(--c-video)"></span>视频创作</h2><span>用 AI 做短片 / 复刻爆款 / 代码动画</span></div>
+  <div class="grid">
+
+    <article class="card" data-cat="video" style="--cat:var(--c-video)" data-search="lemo-opuscar 风格 99种 代码做片 film style claude 短片 动画 canvas 三维 mv 科普 发布 新闻">
+      <div class="card-top">
+        <div><h3><a href="https://github.com/lemomo-ai/lemo-opuscar" target="_blank">Lemo-Opuscar</a></h3>
+        <div class="owner">lemomo-ai · JavaScript</div>
+        <span class="badge">风格工具箱</span></div>
+        <div class="stars">★ <b>30.2k</b></div>
+      </div>
+      <p class="tagline">99 种影片风格，交给编程 Agent 用代码做片——不用视频模型</p>
+      <p class="desc">每个风格 = 一份风格提示词 + 一支完全由 Claude Opus 5.5 用代码写出的 demo 短片（Canvas / SVG / Three.js 等）。按"画面像什么"分 15 类，也能改成你自己的风格。<b>Claude 专用</b>，其他模型适配度低。</p>
+      <div class="use"><b>能拿来干嘛</b><ul>
+        <li>一句话出片："用霓虹灯管风格做一支关于我家咖啡园的片子"</li>
+        <li>科普片、产品发布、新闻、MV 的现成视觉方案</li>
+        <li>不调用视频模型 → 零生成费用</li>
+      </ul></div>
+      <pre><span class="c"># Claude Code 里执行</span>
+claude plugin marketplace add lemomo-ai/lemo-opuscar
+claude plugin install lemo-opuscar@lemolab
+/effort high</pre>
+      <div class="foot"><span class="tag">agent-skills</span><span class="tag">canvas</span><span class="tag">three.js</span><span class="lic">画廊：lemomo-ai.github.io/lemo-opuscar/zh</span></div>
+    </article>
+
+    <article class="card" data-cat="video" style="--cat:var(--c-video)" data-search="hypit 复刻 爆款 视频剪辑 svml ffmpeg 字幕 b-roll 换脸 口播 ugc 播客 短视频 100变体">
+      <div class="card-top">
+        <div><h3><a href="https://github.com/hypit-ai/hypit" target="_blank">Hypit</a></h3>
+        <div class="owner">hypit-ai · TypeScript</div>
+        <span class="badge">爆款复刻引擎</span></div>
+        <div class="stars">★ <b>33.0k</b></div>
+      </div>
+      <p class="tagline">让 AI Agent 复刻任何爆款视频——一条命令出 100 个变体</p>
+      <p class="desc">一套给 Agent 用的"视频语言"（SVML）。丢一条参考视频，Agent 把它拆成完整 workflow：画面、字幕、B-roll、特效全部<b>锚定在词上</b>而不是秒上，然后换脸、换词、换 B-roll 批量出变体。字幕/动效类不调用生成模型也能编译成片，可零模型费用。</p>
+      <div class="use"><b>能拿来干嘛</b><ul>
+        <li>UGC 口播、播客切片、排行榜类短视频的批量复刻</li>
+        <li>示例：20 秒足球 Tier List，换解说员/翻排名/换人物，成本 $1.15</li>
+        <li>64 个无头 Chromium 并发渲染</li>
+      </ul></div>
+      <pre><span class="c"># 一次性安装 skill</span>
+npx skills add hypit-ai/hypit -g</pre>
+      <div class="foot"><span class="tag">ffmpeg</span><span class="tag">whisperx</span><span class="tag">dsl</span><span class="lic">可接本地模型</span></div>
+    </article>
+
+    <article class="card" data-cat="video" style="--cat:var(--c-video)" data-search="awesome-opus5-5-videos 提示词 合集 爆款 视频 motion graphics 解释器 3d 游戏 代码动画 canvas svg gsap">
+      <div class="card-top">
+        <div><h3><a href="https://github.com/yihui-dev/awesome-opus5-5-videos" target="_blank">Awesome Opus 5.5 Videos</a></h3>
+        <div class="owner">yihui-dev · MIT</div>
+        <span class="badge">提示词合集</span></div>
+        <div class="stars">★ <b>17.9k</b></div>
+      </div>
+      <p class="tagline">703 条用 Claude Opus 5.5 做爆款视频的提示词，每条带原片对照</p>
+      <p class="desc">收录大家用 Opus 5.5 把动画写成代码（HTML / Canvas / SVG / Three.js）做出来的病毒视频，附创作者公开的提示词或原帖。418 条在 Skillry 上有可实时复刻的版本，照抄提示词就能用自己的 Agent 跑。</p>
+      <div class="use"><b>能拿来干嘛</b><ul>
+        <li>直接抄提示词，用 Lemo-Opuscar / Hypit 之类的工具复现</li>
+        <li>分类：动效 58 / 解释器 16 / 3D 场景 14 / 游戏交互 12</li>
+        <li>学"用代码做动效"的提示词写法</li>
+      </ul></div>
+      <pre><span class="c"># 无需安装，直接浏览</span>
+github.com/yihui-dev/awesome-opus5-5-videos</pre>
+      <div class="foot"><span class="tag">awesome-list</span><span class="tag">motion-graphics</span><span class="tag">prompts</span><span class="lic">MIT</span></div>
+    </article>
+
+    <article class="card" data-cat="video" style="--cat:var(--c-video)" data-search="huashu-art-motion 花叔 艺术动画 名画 风格 35种 解说 语法 explainer 梵高 莫奈 像素 水墨 油画 纪录片 美术史 长卷 讲解视频">
+      <div class="card-top">
+        <div><h3><a href="https://github.com/alchaincyf/huashu-art-motion" target="_blank">huashu-art-motion</a></h3>
+        <div class="owner">alchaincyf（花叔）· JavaScript · MIT</div>
+        <span class="badge">艺术动画 Skill</span></div>
+        <div class="stars">★ <b>8.8k</b></div>
+      </div>
+      <p class="tagline">36 种艺术风格 + 9 种解说动画语法，让编程 Agent 用代码"让画动起来"</p>
+      <p class="desc">花叔的 Skill，和 Lemo-Opuscar 同路线但偏<b>名画风格 + 知识解说</b>：梵高星空真的在转、马赛克色彩在石块间流动、水墨晕染把画面带进下一个时代。8 种解说动画语法（白板、Vox 风等）各有一支可跑的 demo 片；示例长卷让同一个女孩和猫从 4 万年前洞穴走到 2026 年。<b>Skill 说明和参考文档为中文</b>，兼容 Claude Code / Codex。</p>
+      <div class="use"><b>能拿来干嘛</b><ul>
+        <li>知识解说、美术史/文化类讲解片，画面全部代码渲染、零模型费用</li>
+        <li>35 个风格的 demo 片（MP4）可直接下载参考</li>
+        <li>8 类参数化片段 + 带旁白的成片参考代码，可接自己的角色素材</li>
+      </ul></div>
+      <pre><span class="c"># 一条命令安装 skill</span>
+npx skills add alchaincyf/huashu-art-motion</pre>
+      <div class="foot"><span class="tag">claude-skills</span><span class="tag">codex</span><span class="tag">explainer</span><span class="tag">中文文档</span><span class="lic">MIT</span></div>
+    </article>
+
+    <article class="card" data-cat="video" style="--cat:var(--c-video)" data-search="stickman-video-director 火柴人 动画 短视频 youtube shorts tiktok faceless 无脸频道 解说 讲故事 字幕 配音 音效 20种风格 ghibli 像素 白板 定格 agent skill">
+      <div class="card-top">
+        <div><h3><a href="https://github.com/doorlessai/stickman-video-director" target="_blank">Stickman Video Director</a></h3>
+        <div class="owner">doorlessai · Python · MIT</div>
+        <span class="badge">火柴人动画 Skill</span></div>
+        <div class="stars">★ <b>12.1k</b></div>
+      </div>
+      <p class="tagline">给 Agent 发一条消息 → 一条带配音、字幕、音效的火柴人成片</p>
+      <p class="desc">面向"无脸频道"（faceless YouTube / Shorts / TikTok）的自动化动画 skill，<b>20 种实战风格</b>：黑白经典、吉卜力、像素剧场、白板动画、纸片定格、橡皮管动画、洞穴壁画、希腊神话……<b>两种引擎</b>：A 模式喂提示词给视频模型出片；B 模式生成图层资产后由 Agent 写代码在本地渲染——<b>零视频模型费用</b>，角色一致性强、时间轴可控。</p>
+      <div class="use"><b>能拿来干嘛</b><ul>
+        <li>故事解说、知识科普、历史/神话类短内容的量产——一天一条不烧脑</li>
+        <li>你有本地 H3：A 模式可接自己的模型；想省钱就用 B 模式纯代码渲染</li>
+        <li>16:9 / 9:16 可选，字幕、配音、BGM、音效全包</li>
+      </ul></div>
+      <pre><span class="c"># 安装 skill（Codex / Claude Code）</span>
+npx skills add doorlessai/stickman-video-director
+<span class="c"># 示例</span>
+"用吉卜力风格做一期 60 秒的伊索寓言解说"</pre>
+      <div class="foot"><span class="tag">agent-skill</span><span class="tag">faceless</span><span class="tag">20 styles</span><span class="tag">code-engine</span><span class="lic">MIT</span></div>
+    </article>
+
+  </div>
+</section>
+
+<!-- ===================== Agent 技能 ===================== -->
+<section class="group" data-g="agent">
+  <div class="group-head"><h2><span class="dot" style="background:var(--c-agent)"></span>Agent 技能</h2><span>SKILL.md 格式，装进 Claude Code / Codex 等即用</span></div>
+  <div class="grid">
+
+    <article class="card" data-cat="agent" style="--cat:var(--c-agent)" data-search="instagram agent skill reels hooks 爆款公式 文案 humanizer 去ai味 社媒 运营 账号">
+      <div class="card-top">
+        <div><h3><a href="https://github.com/Jakeschincariol/instagram-agent-skill" target="_blank">Instagram Agent Skill</a></h3>
+        <div class="owner">Jakeschincariol · Python · MIT</div>
+        <span class="badge">社媒运营套件</span></div>
+        <div class="stars">★ <b>13.5k</b></div>
+      </div>
+      <p class="tagline">13 个 Skill 接管一个 Instagram 账号——写 Reels、找爆款、润文案、去 AI 味</p>
+      <p class="desc">基于 26 个打分过的钩子公式写 Reels 脚本并在开拍前给钩子打分；去你的赛道找真正跑起来的视频并排名；写文案并预览"展开前"看到什么；给主页打分并重写失分项；规划一周内容。<b>不会自动发布</b>，写完由你发。</p>
+      <div class="use"><b>能拿来干嘛</b><ul>
+        <li>短剧/账号运营：钩子公式 + 爆款调研方法可直接迁移到抖音/红果</li>
+        <li>humanizer：去破折号、去 AI 腔、去隐形水印字符，五项检查打分</li>
+        <li>免费、无需注册、无需 API key</li>
+      </ul></div>
+      <pre><span class="c"># Claude Code</span>
+git clone https://github.com/Jakeschincariol/instagram-agent-skill.git
+cp -r instagram-agent-skill/skills/ig-* ~/.claude/skills/</pre>
+      <div class="foot"><span class="tag">claude-skills</span><span class="tag">hooks</span><span class="tag">humanizer</span><span class="lic">MIT</span></div>
+    </article>
+
+    <article class="card" data-cat="agent" style="--cat:var(--c-agent)" data-search="open-seo-mcp seo 审计 关键词 排名 反链 ai可见性 geo search console ga4 ryze mcp 获客">
+      <div class="card-top">
+        <div><h3><a href="https://github.com/Ryze-AI-Adgent/open-seo-mcp-claude-skills" target="_blank">Open SEO MCP Skills</a></h3>
+        <div class="owner">Ryze-AI-Adgent · Shell · MIT</div>
+        <span class="badge">SEO / GEO</span></div>
+        <div class="stars">★ <b>12.1k</b></div>
+      </div>
+      <p class="tagline">在 Claude 里做 SEO 审计、关键词研究、排名追踪、AI 引荐分析</p>
+      <p class="desc">开源的 SEO + GEO（生成引擎优化，让 AI 搜索引用你）技能集：站内审计、关键词、排名、反链、竞品差距、AI 可见性。<b>不接 Ryze 也能用</b>——导入 Search Console 导出文件即可；接了 Ryze 托管 MCP 可直接拉 Search Console / GA4 的实时数据。</p>
+      <div class="use"><b>能拿来干嘛</b><ul>
+        <li>网站/落地页的 SEO 体检与修复优先级排序</li>
+        <li>内容站、工具站的 AI 搜索可见性分析</li>
+        <li>需要实时数据时一键连 Google（改动需你批准）</li>
+      </ul></div>
+      <pre><span class="c"># 克隆到 skills 目录即可</span>
+git clone https://github.com/Ryze-AI-Adgent/open-seo-mcp-claude-skills</pre>
+      <div class="foot"><span class="tag">ai-seo</span><span class="tag">geo</span><span class="tag">mcp</span><span class="lic">MIT</span></div>
+    </article>
+
+    <article class="card" data-cat="agent" style="--cat:var(--c-agent)" data-search="janestreet agent_skills socratic-tutor 苏格拉底 导师 教学 学习 提问 间隔复习 skill">
+      <div class="card-top">
+        <div><h3><a href="https://github.com/janestreet/agent_skills" target="_blank">Jane Street Agent Skills</a></h3>
+        <div class="owner">janestreet · MIT</div>
+        <span class="badge">学习教练</span></div>
+        <div class="stars">★ <b>19.3k</b></div>
+      </div>
+      <p class="tagline">把 LLM 变成严格的苏格拉底式私教</p>
+      <p class="desc">顶级量化交易公司 Jane Street 从内部导出的技能集。目前核心是 <b>socratic-tutor</b>：先做诊断，生成 0-5 级技能图，然后<b>一次只问一个问题</b>，带间隔复习和期末测评——不直接给答案，逼你自己想。</p>
+      <div class="use"><b>能拿来干嘛</b><ul>
+        <li>系统学一个主题（比如 ComfyUI 原理、镜头语言）而不是被动读</li>
+        <li>复制 skill 目录到 Agent 的 skills 文件夹，说"教我 X"</li>
+        <li>普通聊天机器人也能用：直接贴 SKILL.md 正文</li>
+      </ul></div>
+      <pre><span class="c"># 复制到 skills 目录</span>
+cp -r agent_skills/socratic-tutor ~/.claude/skills/</pre>
+      <div class="foot"><span class="tag">SKILL.md</span><span class="tag">education</span><span class="lic">MIT</span></div>
+    </article>
+
+  </div>
+</section>
+
+<!-- ===================== 工具软件 ===================== -->
+<section class="group" data-g="tool">
+  <div class="group-head"><h2><span class="dot" style="background:var(--c-tool)"></span>工具软件</h2><span>桌面应用 / 逆向构建 / 手机副屏</span></div>
+  <div class="grid">
+
+    <article class="card" data-cat="tool" style="--cat:var(--c-tool)" data-search="photocraft photoshop 替代 rust 图片编辑 图层 蒙版 psd 调整层 开源 离线 agent">
+      <div class="card-top">
+        <div><h3><a href="https://github.com/storytold/photocraft" target="_blank">PhotoCraft</a></h3>
+        <div class="owner">storytold · Rust · Apache-2.0</div>
+        <span class="badge">开源 Photoshop</span></div>
+        <div class="stars">★ <b>84.7k</b></div>
+      </div>
+      <p class="tagline">纯 Rust 从零重写的 Photoshop——图层、蒙版、调整层、真 PSD 文件</p>
+      <p class="desc">clean-room 重实现，原生应用无 Electron。菜单、快捷键、面板位置和 PS 一致（⌘J / ⇧⌘D 都在老地方）；GPU 合成（wgpu，支持 Metal/Vulkan/DX12）；能打开编辑保存分层 PSD，309 个测试文件中 307 个重存后渲染一致。<b>每个操作都是命令 → Agent 可直接驱动</b>。</p>
+      <div class="use"><b>能拿来干嘛</b><ul>
+        <li>短剧项目里批量处理定妆照、海报、字幕卡，免 PS 订阅</li>
+        <li>接 See-through 拆出的 PSD 做二次编辑</li>
+        <li>离线、开源、Agent-ready，可脚本化</li>
+      </ul></div>
+      <pre><span class="c"># 官网下载</span>
+getartcraft.com → PhotoCraft</pre>
+      <div class="foot"><span class="tag">rust</span><span class="tag">psd</span><span class="tag">wgpu</span><span class="lic">Apache-2.0</span></div>
+    </article>
+
+    <article class="card" data-cat="tool" style="--cat:var(--c-tool)" data-search="craft-anything 逆向 分析 网站 app 游戏 还原 复刻 rust clean-room 检查 构建自己的">
+      <div class="card-top">
+        <div><h3><a href="https://github.com/storytold/craft-anything" target="_blank">Craft Anything</a></h3>
+        <div class="owner">storytold · Rust · Apache-2.0</div>
+        <span class="badge">逆向→构建</span></div>
+        <div class="stars">★ <b>53.2k</b></div>
+      </div>
+      <p class="tagline">看懂任何网站/应用/游戏是怎么做的，然后让 AI 构建你自己的版本</p>
+      <p class="desc">纯 Rust 的开源 clean-room 引擎。指向一个目标，用真实检测工具研究它的结构和行为（每个结论带证据），再让编码 Agent 按你指定的技术栈新建一个项目，<b>对照原版打分、迭代精修</b>；超出规则的部分需要你批准。</p>
+      <div class="use"><b>能拿来干嘛</b><ul>
+        <li>看中某个 App/网站的交互，复刻成自己的项目</li>
+        <li>"这个网站是怎么实现的"的交互式学习工具</li>
+        <li>合规的 clean-room 流程（不是抄代码）</li>
+      </ul></div>
+      <pre><span class="c"># 官网下载</span>
+getartcraft.com → Craft Anything</pre>
+      <div class="foot"><span class="tag">rust</span><span class="tag">reverse-engineering</span><span class="tag">agents</span><span class="lic">Apache-2.0</span></div>
+    </article>
+
+    <article class="card" data-cat="tool" style="--cat:var(--c-tool)" data-search="phonebox 旧手机 android 副屏 控制面板 触摸 仪表盘 widget 桌面 monitor claude codex 配额 home assistant">
+      <div class="card-top">
+        <div><h3><a href="https://github.com/ersinkoc/phonebox" target="_blank">PhoneBox</a></h3>
+        <div class="owner">ersinkoc · JavaScript · MIT</div>
+        <span class="badge">手机变桌面面板</span></div>
+        <div class="stars">★ <b>17.1k</b></div>
+      </div>
+      <p class="tagline">旧安卓手机 → 电脑的桌面仪表盘 + 触摸控制板</p>
+      <p class="desc">全屏安卓 App + 小型桌面端 Agent 配对（USB 或 Wi-Fi），浏览器可视化编辑器搭建面板：<b>164 个 widget、34 个模板</b>，多页、实时预览，支持 13+ 语言。<b>不需要 root、账号或云服务</b>。Win / Linux / macOS 通用。</p>
+      <div class="use"><b>能拿来干嘛</b><ul>
+        <li>跑 H3 时盯 CPU/GPU/显存/温度，省一块副屏</li>
+        <li>看 Claude / Codex 的配额和燃尽预测、GitHub CI 状态</li>
+        <li>快捷启动应用、媒体控制、Home Assistant 自动化</li>
+      </ul></div>
+      <pre><span class="c"># 下载安卓 APK + 桌面端</span>
+github.com/ersinkoc/phonebox/releases</pre>
+      <div class="foot"><span class="tag">android</span><span class="tag">dashboard</span><span class="tag">widgets</span><span class="lic">MIT</span></div>
+    </article>
+
+    <article class="card" data-cat="tool" style="--cat:var(--c-tool)" data-search="gods-eye-view bilawalsidhu 卫星 模拟器 地球 3d 侦察 开源 4d 重建 事件 可视化 spy satellite">
+      <div class="card-top">
+        <div><h3><a href="https://github.com/bilawalsidhu" target="_blank">Bilawal Sidhu（作者主页）</a></h3>
+        <div class="owner">前 Google 地图 · 4.9k 关注者</div>
+        <span class="badge">作者/项目集</span></div>
+        <div class="stars">★ <b>69.5k</b></div>
+      </div>
+      <p class="tagline">这是个人主页，不是单个仓库——代表作 God's Eye View：浏览器里的"间谍卫星模拟器"</p>
+      <p class="desc">数据是真的、视角是卫星的：把传感器和社交 feed 编译成真实事件的 4D 重建（空难最后 78 秒、伊朗打击逐分钟、FAA 停飞），在 3D 地球上逐分钟呈现。多条片子百万级播放。作者每周在 AI、图形、传感、机器人前沿做实验，社区 240 万+。</p>
+      <div class="use"><b>能拿来干嘛</b><ul>
+        <li><a href="https://github.com/bilawalsidhu/gods-eye-view" target="_blank">gods-eye-view</a> ★69.5k：开源，可贡献、可自己做事件重建</li>
+        <li><a href="https://github.com/bilawalsidhu/see-through-walls" target="_blank">see-through-walls</a> ★488：多人 AR，手机/Ray-Ban 眼镜穿墙</li>
+        <li>新闻可视化、地缘政治解说、3D 地球动画的参考样板</li>
+      </ul></div>
+      <pre><span class="c"># 开源主项目</span>
+github.com/bilawalsidhu/gods-eye-view</pre>
+      <div class="foot"><span class="tag">3d-globe</span><span class="tag">gis</span><span class="tag">open-source</span><span class="lic">见各仓库</span></div>
+    </article>
+
+    <article class="card" data-cat="tool" style="--cat:var(--c-tool)" data-search="see-through 分层 拆层 psd 立绘 动漫 2.5d live2d 图层 透明 修复 深度 layerdiff marigold siggraph 漫剧 角色">
+      <div class="card-top">
+        <div><h3><a href="https://github.com/shitagaki-lab/see-through" target="_blank">See-through</a></h3>
+        <div class="owner">shitagaki-lab · Python · Apache-2.0</div>
+        <span class="badge">立绘拆层 · SIGGRAPH 2026</span></div>
+        <div class="stars">★ <b>6.2k</b></div>
+      </div>
+      <p class="tagline">一张动漫立绘 → 最多 23 层带透明通道、按深度排序的分层 PSD</p>
+      <p class="desc">把静态插画变成可操作的 <b>2.5D 模型</b>（Live2D 的前置工序）。头发、脸、眼睛、衣服、配饰各一层，<b>被遮挡的部分全部修复补全</b>，并推断前后遮挡顺序。两个模块拼成：LayerDiff 3D（SDXL 生成透明分层）+ 微调 Marigold（动漫深度估计）；训练数据来自标注的 Live2D 模型。作者声明<b>无任何付费服务</b>，遇到收费网站均非官方。</p>
+      <div class="use"><b>能拿来干嘛</b><ul>
+        <li>漫剧/2.5D 项目：定妆照直接拆成可动图层，省掉手动画几小时的拆件</li>
+        <li>ComfyUI 节点版：<a href="https://github.com/jtydhr88/ComfyUI-See-through" target="_blank">jtydhr88/ComfyUI-See-through</a>（作者认证）</li>
+        <li>在线试用：<a href="https://modelscope.cn/studios/ljsabc/See-Through" target="_blank">魔搭 Demo</a>（国内免费、分辨率更高）/ <a href="https://huggingface.co/spaces/24yearsold/see-through-demo" target="_blank">HF Space</a></li>
+      </ul></div>
+      <pre><span class="c"># ComfyUI 节点版（推荐）</span>
+cd ComfyUI/custom_nodes
+git clone https://github.com/jtydhr88/ComfyUI-See-through.git</pre>
+      <div class="foot"><span class="tag">layer-decomposition</span><span class="tag">psd</span><span class="tag">live2d</span><span class="tag">仅二次元</span><span class="lic">Apache-2.0</span></div>
+    </article>
+
+  </div>
+</section>
+
+<!-- ===================== Web / 3D ===================== -->
+<section class="group" data-g="web">
+  <div class="group-head"><h2><span class="dot" style="background:var(--c-web)"></span>Web / 3D</h2><span>落地页 / 交互站点</span></div>
+  <div class="grid">
+
+    <article class="card" data-cat="web" style="--cat:var(--c-web)" data-search="scroll-world 落地页 landing 3d 世界 滚动 飞行 相机 无剪切 品牌网站 skill three.js">
+      <div class="card-top">
+        <div><h3><a href="https://github.com/oso95/scroll-world" target="_blank">scroll-world</a></h3>
+        <div class="owner">oso95 · JavaScript · MIT</div>
+        <span class="badge">3D 滚动落地页</span></div>
+        <div class="stars">★ <b>11.9k</b></div>
+      </div>
+      <p class="tagline">一个 Skill：把任何品牌做成"滚动飞越 3D 世界"的落地页</p>
+      <p class="desc">随页面滚动，相机从每个场景<b>外部飞进内部</b>、再无缝流向下一个场景，全程<b>无剪切</b>——一次连续的穿越飞行（参考 Emons 物流官网那种效果）。适用于任何行业和品牌，兼容 Claude Code、Codex 及所有 SKILL.md 格式的 Agent。</p>
+      <div class="use"><b>能拿来干嘛</b><ul>
+        <li>短剧/工作室/产品的沉浸式宣传页</li>
+        <li>说一句"做一个滚动穿越世界的落地页"即可</li>
+        <li>可改造成作品集、剧集世界观展示</li>
+      </ul></div>
+      <pre><span class="c"># Claude Code 插件</span>
+/plugin marketplace add oso95/scroll-world
+/plugin install scroll-world@scroll-world
+<span class="c"># 或通用 CLI</span>
+npx skills add oso95/scroll-world</pre>
+      <div class="foot"><span class="tag">agent-skill</span><span class="tag">three.js</span><span class="tag">landing</span><span class="lic">MIT</span></div>
+    </article>
+
+  </div>
+</section>
+
+<!-- ===================== 其他 ===================== -->
+<section class="group" data-g="other">
+  <div class="group-head"><h2><span class="dot" style="background:var(--c-other)"></span>其他</h2><span>与创作无关，列出以便归档</span></div>
+  <div class="grid">
+
+    <article class="card" data-cat="other" style="--cat:var(--c-other)" data-search="hentai-park 成人 聚合 客户端 android 小说 漫画 18+">
+      <div class="card-top">
+        <div><h3><a href="https://github.com/twobirdsfly/Hentai-Park" target="_blank">Hentai-Park</a></h3>
+        <div class="owner">twobirdsfly · TypeScript · AGPL-3.0</div>
+        <span class="badge">内容聚合客户端</span></div>
+        <div class="stars">★ <b>18.3k</b></div>
+      </div>
+      <p class="tagline">跨平台成人内容聚合客户端：图集、视频、音声、小说、游戏</p>
+      <p class="desc">跨站检索、排行榜、阅读/播放、订阅追更、离线下载、隐私保护。不托管内容，来自第三方站点。<b>目前只有 Android 手机版经过真机实测推荐日常使用</b>，其余平台处于原型阶段。</p>
+      <div class="warn">⚠️ 18+，仅限成年人在当地法律允许范围内使用；内容源自第三方站点，注意版权与合规风险。与短剧创作无关。</div>
+      <pre><span class="c"># 安卓 APK</span>
+github.com/twobirdsfly/Hentai-Park/releases</pre>
+      <div class="foot"><span class="tag">android</span><span class="tag">18+</span><span class="lic">AGPL-3.0</span></div>
+    </article>
+
+    <article class="card" data-cat="other" style="--cat:var(--c-other)" data-search="gjgjxweb 搞机工具箱 web adb 安卓 手机 玩机 webusb 终端 卸载 预装 分辨率 dpi 电池 脚本 刷机 bootloader">
+      <div class="card-top">
+        <div><h3><a href="https://github.com/CzJam/gjgjxweb" target="_blank">搞机工具箱 Web</a></h3>
+        <div class="owner">CzJam · HTML · GPL-3.0</div>
+        <span class="badge">安卓 ADB 工具</span></div>
+        <div class="stars">★ <b>2.4k</b></div>
+      </div>
+      <p class="tagline">《搞机工具箱》网页版——浏览器里免装免下载玩转安卓</p>
+      <p class="desc">PC 版搞机工具箱的 Web 移植。靠 WebUSB（Tango）+ xterm.js 在 Chromium 浏览器里直连手机 ADB：<b>不用装任何驱动或软件</b>，手机开 USB 调试插线即可。10 个页面覆盖设备信息、软件管理（卸载/禁用/冻结预装）、APK 安装、分辨率/DPI 调节、状态栏定制、电池统计、动画倍率、ADB 终端和 BAT 控机脚本解释器。</p>
+      <div class="use"><b>能拿来干嘛</b><ul>
+        <li>旧手机清预装、改 DPI、调动画——和 PhoneBox 是"先清理再利用"的搭配</li>
+        <li>在线直接用：<a href="https://czjam.github.io/gjgjxweb/" target="_blank">czjam.github.io/gjgjxweb</a>（Chrome/Edge）</li>
+        <li>本地跑：<code>node server.cjs</code> 后开 127.0.0.1:8124</li>
+      </ul></div>
+      <pre><span class="c"># 本地运行（可选）</span>
+node server.cjs   <span class="c"># → http://127.0.0.1:8124</span></pre>
+      <div class="warn">⚠️ 功能是否生效取决于机型/ROM/ADB 权限；"进 Fastboot"只发重启命令，不含刷机；清预装前先备份。</div>
+      <div class="foot"><span class="tag">webusb</span><span class="tag">adb</span><span class="tag">chromium</span><span class="lic">GPL-3.0</span></div>
+    </article>
+
+  </div>
+</section>
+
+</main>
+
+<footer>数据来源：各仓库 README 与 GitHub API，抓取于 2026-12-16。Star 数为抓取时快照。描述均为项目自述的整理，未做实际运行验证。</footer>
+
+<script>
+  const buttons=[...document.querySelectorAll('.filters button')];
+  const q=document.getElementById('q');
+  const cards=[...document.querySelectorAll('.card')];
+  const groups=[...document.querySelectorAll('.group')];
+  let filter='all';
+  function apply(){
+    const kw=q.value.trim().toLowerCase();
+    cards.forEach(c=>{
+      const okCat=filter==='all'||c.dataset.cat===filter;
+      const hay=(c.dataset.search+' '+c.innerText).toLowerCase();
+      const okKw=!kw||hay.includes(kw);
+      c.classList.toggle('hide',!(okCat&&okKw));
+    });
+    groups.forEach(g=>{
+      const any=[...g.querySelectorAll('.card')].some(c=>!c.classList.contains('hide'));
+      g.style.display=any?'':'none';
+    });
+  }
+  buttons.forEach(b=>b.onclick=()=>{buttons.forEach(x=>x.classList.remove('active'));b.classList.add('active');filter=b.dataset.f;apply();});
+  q.oninput=apply;
+</script>
+</body>
+</html>
